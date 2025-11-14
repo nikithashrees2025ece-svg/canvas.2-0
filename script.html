@@ -1,0 +1,55 @@
+// Array to store all expenses
+let expenses = [];
+
+// Function to add expense
+function addExpense() {
+  const name = document.getElementById('expenseName').value.trim();
+  const amount = parseFloat(document.getElementById('expenseAmount').value);
+  const category = document.getElementById('expenseCategory').value;
+
+  if (!name || !amount || !category) {
+    alert("⚠️ Please fill all fields!");
+    return;
+  }
+
+  // Add new expense to array
+  expenses.push({ name, amount, category });
+
+  // Clear input fields
+  document.getElementById('expenseName').value = '';
+  document.getElementById('expenseAmount').value = '';
+  document.getElementById('expenseCategory').value = '';
+
+  // Update UI
+  displayExpenses();
+  calculateTotal();
+}
+
+// Function to display expenses dynamically
+function displayExpenses() {
+  const list = document.getElementById('expenseList');
+  list.innerHTML = ''; // clear previous list
+
+  // Loop through array
+  for (let i = 0; i < expenses.length; i++) {
+    const exp = expenses[i];
+    const li = document.createElement('li');
+    li.className = "flex justify-between bg-gray-50 p-3 rounded-lg shadow-sm";
+
+    li.innerHTML = `
+      <span>${exp.name} <span class="text-gray-500">(${exp.category})</span></span>
+      <span class="font-semibold text-green-600">₹${exp.amount.toFixed(2)}</span>
+    `;
+
+    list.appendChild(li);
+  }
+}
+
+// Function to calculate total amount
+function calculateTotal() {
+  let total = 0;
+  for (let i = 0; i < expenses.length; i++) {
+    total += expenses[i].amount;
+  }
+  document.getElementById('totalAmount').innerText = "₹" + total.toFixed(2);
+}

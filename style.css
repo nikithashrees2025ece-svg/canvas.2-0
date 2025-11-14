@@ -1,0 +1,83 @@
+/* Gradient background text & smooth fonts */
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #1e3a8a;
+}
+
+/* Glassmorphism Effect */
+.glass-card, .glass-nav {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Navigation Bar */
+.glass-nav {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.8rem 2rem;
+  border-radius: 2rem;
+}
+
+.nav-link {
+  color: #2563eb;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: #1e40af;
+  transform: scale(1.05);
+}
+
+.nav-link.active {
+  color: white;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  padding: 0.4rem 1rem;
+  border-radius: 1rem;
+}
+
+/* Inputs */
+.glass-input {
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  border-radius: 0.8rem;
+  padding: 0.8rem;
+  outline: none;
+  color: #1e3a8a;
+  transition: 0.3s;
+}
+
+.glass-input:focus {
+  box-shadow: 0 0 8px #93c5fd;
+}
+
+/* Gradient button */
+.btn-gradient {
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  color: white;
+  font-weight: 600;
+  padding: 0.8rem 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(59,130,246,0.3);
+  transition: 0.3s;
+}
+
+.btn-gradient:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(59,130,246,0.4);
+}
+
+/* Glass list item */
+.glass-item {
+  background: rgba(255,255,255,0.5);
+  border-radius: 1rem;
+  transition: 0.3s;
+}
+
+.glass-item:hover {
+  background: rgba(255,255,255,0.7);
+  transform: translateY(-2px);
+}

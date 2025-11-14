@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgetBuddy – Summary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-indigo-100 to-blue-50 min-h-screen flex flex-col items-center py-10">
+
+  <h1 class="text-4xl font-extrabold text-blue-900 mb-4">📊 Budget Summary</h1>
+  <p class="text-gray-600 mb-8">See how your spending adds up</p>
+
+  <!-- Summary Card -->
+  <div class="bg-white/70 backdrop-blur-md p-6 rounded-2xl shadow-2xl w-full max-w-md border border-blue-100">
+    <h2 class="text-2xl font-semibold text-blue-800 mb-4 text-center">💰 Expense Breakdown</h2>
+
+    <ul id="summaryList" class="space-y-2 mb-6"></ul>
+
+    <div class="border-t border-blue-200 pt-4">
+      <p class="text-blue-800 font-semibold text-lg">Total Spent: 
+        <span id="totalSpent" class="text-green-700 font-bold">₹0.00</span>
+      </p>
+      <p class="text-blue-800 font-semibold text-lg">Total Expenses: 
+        <span id="totalCount" class="text-indigo-700 font-bold">0</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <a href="add.html"
+     class="mt-8 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition shadow-md">
+     ← Back to Add Page
+  </a>
+
+  <!-- Inline JS -->
+  <script>
+    // 🧾 Load expenses from localStorage
+    const expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+
+    const summary = {};
+    let total = 0;
+
+    // Calculate totals per category
+    expenses.forEach(exp => {
+      total += exp.amount;
+      summary[exp.category] = (summary[exp.category] || 0) + exp.amount;
+    });
+
+    // Update totals
+    document.getElementById("totalSpent").innerText = "₹" + total.toFixed(2);
+    document.getElementById("totalCount").innerText = expenses.length;
+
+    const summaryList = document.getElementById("summaryList");
+    summaryList.innerHTML = "";
+
+    if (expenses.length === 0) {
+      summaryList.innerHTML = "<p class='text-gray-500 text-center'>No expenses yet 💭</p>";
+    } else {
+      for (const [category, amount] of Object.entries(summary)) {
+        const li = document.createElement("li");
+        li.className =
+          "flex justify-between items-center bg-blue-100/60 rounded-lg p-3 shadow-sm hover:shadow-md transition";
+        li.innerHTML = `
+          <span class="font-medium">${category}</span>
+          <span class="font-semibold text-green-700">₹${amount.toFixed(2)}</span>
+        `;
+        summaryList.appendChild(li);
+      }
+    }
+  </script>
+
+</body>
+</html>
